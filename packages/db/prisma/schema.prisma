@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id    String @id @default(uuid())
+  email String
+}
+
+model Website {
+  id       String        @id @default(uuid())
+  name    String
+  url      String
+  userId   String
+  disabled Boolean       @default(false)
+  ticks    WebsiteTick[]
+}
+
+model Validator {
+  id        String        @id @default(uuid())
+  publicKey String
+  location  String
+  ip        String
+  pendingAmount Int @default(0)
+  ticks     WebsiteTick[]
+}
+
+model WebsiteTick {
+  id          String        @id @default(uuid())
+  websiteId   String
+  validatorId String
+  createdAt   DateTime
+  status      WebsiteStatus
+  latency     Float
+  validator   Validator     @relation(fields: [validatorId], references: [id])
+  website     Website       @relation(fields: [websiteId], references: [id])
+}
+
+enum WebsiteStatus {
+  Good
+  Bad
+}
