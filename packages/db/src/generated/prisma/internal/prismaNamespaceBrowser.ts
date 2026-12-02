@@ -54,7 +54,8 @@ export const ModelName = {
   User: 'User',
   Website: 'Website',
   Validator: 'Validator',
-  WebsiteTick: 'WebsiteTick'
+  WebsiteTick: 'WebsiteTick',
+  Payout: 'Payout'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -96,7 +97,8 @@ export const ValidatorScalarFieldEnum = {
   id: 'id',
   publicKey: 'publicKey',
   location: 'location',
-  ip: 'ip'
+  ip: 'ip',
+  pendingAmount: 'pendingAmount'
 } as const
 
 export type ValidatorScalarFieldEnum = (typeof ValidatorScalarFieldEnum)[keyof typeof ValidatorScalarFieldEnum]
@@ -112,6 +114,18 @@ export const WebsiteTickScalarFieldEnum = {
 } as const
 
 export type WebsiteTickScalarFieldEnum = (typeof WebsiteTickScalarFieldEnum)[keyof typeof WebsiteTickScalarFieldEnum]
+
+
+export const PayoutScalarFieldEnum = {
+  id: 'id',
+  validatorId: 'validatorId',
+  signature: 'signature',
+  amount: 'amount',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type PayoutScalarFieldEnum = (typeof PayoutScalarFieldEnum)[keyof typeof PayoutScalarFieldEnum]
 
 
 export const SortOrder = {

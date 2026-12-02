@@ -20,8 +20,18 @@ export type ValidatorModel = runtime.Types.Result.DefaultSelection<Prisma.$Valid
 
 export type AggregateValidator = {
   _count: ValidatorCountAggregateOutputType | null
+  _avg: ValidatorAvgAggregateOutputType | null
+  _sum: ValidatorSumAggregateOutputType | null
   _min: ValidatorMinAggregateOutputType | null
   _max: ValidatorMaxAggregateOutputType | null
+}
+
+export type ValidatorAvgAggregateOutputType = {
+  pendingAmount: number | null
+}
+
+export type ValidatorSumAggregateOutputType = {
+  pendingAmount: number | null
 }
 
 export type ValidatorMinAggregateOutputType = {
@@ -29,6 +39,7 @@ export type ValidatorMinAggregateOutputType = {
   publicKey: string | null
   location: string | null
   ip: string | null
+  pendingAmount: number | null
 }
 
 export type ValidatorMaxAggregateOutputType = {
@@ -36,6 +47,7 @@ export type ValidatorMaxAggregateOutputType = {
   publicKey: string | null
   location: string | null
   ip: string | null
+  pendingAmount: number | null
 }
 
 export type ValidatorCountAggregateOutputType = {
@@ -43,15 +55,25 @@ export type ValidatorCountAggregateOutputType = {
   publicKey: number
   location: number
   ip: number
+  pendingAmount: number
   _all: number
 }
 
+
+export type ValidatorAvgAggregateInputType = {
+  pendingAmount?: true
+}
+
+export type ValidatorSumAggregateInputType = {
+  pendingAmount?: true
+}
 
 export type ValidatorMinAggregateInputType = {
   id?: true
   publicKey?: true
   location?: true
   ip?: true
+  pendingAmount?: true
 }
 
 export type ValidatorMaxAggregateInputType = {
@@ -59,6 +81,7 @@ export type ValidatorMaxAggregateInputType = {
   publicKey?: true
   location?: true
   ip?: true
+  pendingAmount?: true
 }
 
 export type ValidatorCountAggregateInputType = {
@@ -66,6 +89,7 @@ export type ValidatorCountAggregateInputType = {
   publicKey?: true
   location?: true
   ip?: true
+  pendingAmount?: true
   _all?: true
 }
 
@@ -107,6 +131,18 @@ export type ValidatorAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inte
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ValidatorAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ValidatorSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ValidatorMinAggregateInputType
@@ -137,6 +173,8 @@ export type ValidatorGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   _count?: ValidatorCountAggregateInputType | true
+  _avg?: ValidatorAvgAggregateInputType
+  _sum?: ValidatorSumAggregateInputType
   _min?: ValidatorMinAggregateInputType
   _max?: ValidatorMaxAggregateInputType
 }
@@ -146,7 +184,10 @@ export type ValidatorGroupByOutputType = {
   publicKey: string
   location: string
   ip: string
+  pendingAmount: number
   _count: ValidatorCountAggregateOutputType | null
+  _avg: ValidatorAvgAggregateOutputType | null
+  _sum: ValidatorSumAggregateOutputType | null
   _min: ValidatorMinAggregateOutputType | null
   _max: ValidatorMaxAggregateOutputType | null
 }
@@ -174,6 +215,7 @@ export type ValidatorWhereInput = {
   publicKey?: Prisma.StringFilter<"Validator"> | string
   location?: Prisma.StringFilter<"Validator"> | string
   ip?: Prisma.StringFilter<"Validator"> | string
+  pendingAmount?: Prisma.IntFilter<"Validator"> | number
   ticks?: Prisma.WebsiteTickListRelationFilter
 }
 
@@ -182,6 +224,7 @@ export type ValidatorOrderByWithRelationInput = {
   publicKey?: Prisma.SortOrder
   location?: Prisma.SortOrder
   ip?: Prisma.SortOrder
+  pendingAmount?: Prisma.SortOrder
   ticks?: Prisma.WebsiteTickOrderByRelationAggregateInput
 }
 
@@ -193,6 +236,7 @@ export type ValidatorWhereUniqueInput = Prisma.AtLeast<{
   publicKey?: Prisma.StringFilter<"Validator"> | string
   location?: Prisma.StringFilter<"Validator"> | string
   ip?: Prisma.StringFilter<"Validator"> | string
+  pendingAmount?: Prisma.IntFilter<"Validator"> | number
   ticks?: Prisma.WebsiteTickListRelationFilter
 }, "id">
 
@@ -201,9 +245,12 @@ export type ValidatorOrderByWithAggregationInput = {
   publicKey?: Prisma.SortOrder
   location?: Prisma.SortOrder
   ip?: Prisma.SortOrder
+  pendingAmount?: Prisma.SortOrder
   _count?: Prisma.ValidatorCountOrderByAggregateInput
+  _avg?: Prisma.ValidatorAvgOrderByAggregateInput
   _max?: Prisma.ValidatorMaxOrderByAggregateInput
   _min?: Prisma.ValidatorMinOrderByAggregateInput
+  _sum?: Prisma.ValidatorSumOrderByAggregateInput
 }
 
 export type ValidatorScalarWhereWithAggregatesInput = {
@@ -214,6 +261,7 @@ export type ValidatorScalarWhereWithAggregatesInput = {
   publicKey?: Prisma.StringWithAggregatesFilter<"Validator"> | string
   location?: Prisma.StringWithAggregatesFilter<"Validator"> | string
   ip?: Prisma.StringWithAggregatesFilter<"Validator"> | string
+  pendingAmount?: Prisma.IntWithAggregatesFilter<"Validator"> | number
 }
 
 export type ValidatorCreateInput = {
@@ -221,6 +269,7 @@ export type ValidatorCreateInput = {
   publicKey: string
   location: string
   ip: string
+  pendingAmount?: number
   ticks?: Prisma.WebsiteTickCreateNestedManyWithoutValidatorInput
 }
 
@@ -229,6 +278,7 @@ export type ValidatorUncheckedCreateInput = {
   publicKey: string
   location: string
   ip: string
+  pendingAmount?: number
   ticks?: Prisma.WebsiteTickUncheckedCreateNestedManyWithoutValidatorInput
 }
 
@@ -237,6 +287,7 @@ export type ValidatorUpdateInput = {
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.StringFieldUpdateOperationsInput | string
   ip?: Prisma.StringFieldUpdateOperationsInput | string
+  pendingAmount?: Prisma.IntFieldUpdateOperationsInput | number
   ticks?: Prisma.WebsiteTickUpdateManyWithoutValidatorNestedInput
 }
 
@@ -245,6 +296,7 @@ export type ValidatorUncheckedUpdateInput = {
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.StringFieldUpdateOperationsInput | string
   ip?: Prisma.StringFieldUpdateOperationsInput | string
+  pendingAmount?: Prisma.IntFieldUpdateOperationsInput | number
   ticks?: Prisma.WebsiteTickUncheckedUpdateManyWithoutValidatorNestedInput
 }
 
@@ -253,6 +305,7 @@ export type ValidatorCreateManyInput = {
   publicKey: string
   location: string
   ip: string
+  pendingAmount?: number
 }
 
 export type ValidatorUpdateManyMutationInput = {
@@ -260,6 +313,7 @@ export type ValidatorUpdateManyMutationInput = {
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.StringFieldUpdateOperationsInput | string
   ip?: Prisma.StringFieldUpdateOperationsInput | string
+  pendingAmount?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ValidatorUncheckedUpdateManyInput = {
@@ -267,6 +321,7 @@ export type ValidatorUncheckedUpdateManyInput = {
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.StringFieldUpdateOperationsInput | string
   ip?: Prisma.StringFieldUpdateOperationsInput | string
+  pendingAmount?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ValidatorCountOrderByAggregateInput = {
@@ -274,6 +329,11 @@ export type ValidatorCountOrderByAggregateInput = {
   publicKey?: Prisma.SortOrder
   location?: Prisma.SortOrder
   ip?: Prisma.SortOrder
+  pendingAmount?: Prisma.SortOrder
+}
+
+export type ValidatorAvgOrderByAggregateInput = {
+  pendingAmount?: Prisma.SortOrder
 }
 
 export type ValidatorMaxOrderByAggregateInput = {
@@ -281,6 +341,7 @@ export type ValidatorMaxOrderByAggregateInput = {
   publicKey?: Prisma.SortOrder
   location?: Prisma.SortOrder
   ip?: Prisma.SortOrder
+  pendingAmount?: Prisma.SortOrder
 }
 
 export type ValidatorMinOrderByAggregateInput = {
@@ -288,11 +349,24 @@ export type ValidatorMinOrderByAggregateInput = {
   publicKey?: Prisma.SortOrder
   location?: Prisma.SortOrder
   ip?: Prisma.SortOrder
+  pendingAmount?: Prisma.SortOrder
+}
+
+export type ValidatorSumOrderByAggregateInput = {
+  pendingAmount?: Prisma.SortOrder
 }
 
 export type ValidatorScalarRelationFilter = {
   is?: Prisma.ValidatorWhereInput
   isNot?: Prisma.ValidatorWhereInput
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type ValidatorCreateNestedOneWithoutTicksInput = {
@@ -314,6 +388,7 @@ export type ValidatorCreateWithoutTicksInput = {
   publicKey: string
   location: string
   ip: string
+  pendingAmount?: number
 }
 
 export type ValidatorUncheckedCreateWithoutTicksInput = {
@@ -321,6 +396,7 @@ export type ValidatorUncheckedCreateWithoutTicksInput = {
   publicKey: string
   location: string
   ip: string
+  pendingAmount?: number
 }
 
 export type ValidatorCreateOrConnectWithoutTicksInput = {
@@ -344,6 +420,7 @@ export type ValidatorUpdateWithoutTicksInput = {
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.StringFieldUpdateOperationsInput | string
   ip?: Prisma.StringFieldUpdateOperationsInput | string
+  pendingAmount?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type ValidatorUncheckedUpdateWithoutTicksInput = {
@@ -351,6 +428,7 @@ export type ValidatorUncheckedUpdateWithoutTicksInput = {
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.StringFieldUpdateOperationsInput | string
   ip?: Prisma.StringFieldUpdateOperationsInput | string
+  pendingAmount?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -389,6 +467,7 @@ export type ValidatorSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   publicKey?: boolean
   location?: boolean
   ip?: boolean
+  pendingAmount?: boolean
   ticks?: boolean | Prisma.Validator$ticksArgs<ExtArgs>
   _count?: boolean | Prisma.ValidatorCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["validator"]>
@@ -398,6 +477,7 @@ export type ValidatorSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   publicKey?: boolean
   location?: boolean
   ip?: boolean
+  pendingAmount?: boolean
 }, ExtArgs["result"]["validator"]>
 
 export type ValidatorSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -405,6 +485,7 @@ export type ValidatorSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   publicKey?: boolean
   location?: boolean
   ip?: boolean
+  pendingAmount?: boolean
 }, ExtArgs["result"]["validator"]>
 
 export type ValidatorSelectScalar = {
@@ -412,9 +493,10 @@ export type ValidatorSelectScalar = {
   publicKey?: boolean
   location?: boolean
   ip?: boolean
+  pendingAmount?: boolean
 }
 
-export type ValidatorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "publicKey" | "location" | "ip", ExtArgs["result"]["validator"]>
+export type ValidatorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "publicKey" | "location" | "ip" | "pendingAmount", ExtArgs["result"]["validator"]>
 export type ValidatorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ticks?: boolean | Prisma.Validator$ticksArgs<ExtArgs>
   _count?: boolean | Prisma.ValidatorCountOutputTypeDefaultArgs<ExtArgs>
@@ -432,6 +514,7 @@ export type $ValidatorPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     publicKey: string
     location: string
     ip: string
+    pendingAmount: number
   }, ExtArgs["result"]["validator"]>
   composites: {}
 }
@@ -860,6 +943,7 @@ export interface ValidatorFieldRefs {
   readonly publicKey: Prisma.FieldRef<"Validator", 'String'>
   readonly location: Prisma.FieldRef<"Validator", 'String'>
   readonly ip: Prisma.FieldRef<"Validator", 'String'>
+  readonly pendingAmount: Prisma.FieldRef<"Validator", 'Int'>
 }
     
 

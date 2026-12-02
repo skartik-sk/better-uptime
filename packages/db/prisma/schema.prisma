@@ -45,3 +45,13 @@ enum WebsiteStatus {
   Good
   Bad
 }
+
+// Add to schema.prisma
+model Payout {
+  id          String   @id @default(uuid())
+  validatorId String
+  signature   String
+  amount      String   // Stored as string to handle BigInt safely or use BigInt
+  status      String   // "Pending" | "Success" | "Failed"
+  createdAt   DateTime @default(now())
+}

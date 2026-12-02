@@ -61,3 +61,8 @@ export type Validator = Prisma.ValidatorModel
  * 
  */
 export type WebsiteTick = Prisma.WebsiteTickModel
+/**
+ * Model Payout
+ * 
+ */
+export type Payout = Prisma.PayoutModel
